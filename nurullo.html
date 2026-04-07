@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurullo.uz</title>
+    <!-- Shriflar va Ikonkalar -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        
+        :root {
+            --uzum-main: #7000ff;
+            --uzum-dark: #5a00cc;
+            --bg-light: #f2f4f7;
+            --white: #ffffff;
+            --text-dark: #1f2026;
+            --text-gray: #8b96a5;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 30px rgba(112, 0, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-light); color: var(--text-dark); scroll-behavior: smooth; }
+
+        /* --- 2. HEADER & NAVIGATION --- */
+        .top-bar { background: #f4f5f7; padding: 10px 0; font-size: 13px; color: var(--text-gray); }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+        header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-sm); padding: 15px 0; }
+        .nav-main { display: flex; align-items: center; gap: 30px; }
+        
+        .logo { font-size: 32px; font-weight: 900; color: var(--uzum-main); letter-spacing: -1px; text-decoration: none; }
+        
+        .catalog-btn { background: #e5d5ff; color: var(--uzum-main); border: none; padding: 12px 25px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .catalog-btn:hover { background: #dcc2ff; }
+
+        .search-container { flex: 1; position: relative; }
+        .search-container input { width: 100%; padding: 14px 20px; border: 2px solid #edeff2; border-radius: 12px; outline: none; transition: var(--transition); background: #f2f4f7; font-size: 15px; }
+        .search-container input:focus { border-color: var(--uzum-main); background: white; box-shadow: var(--shadow-lg); }
+
+        .user-menu { display: flex; gap: 25px; }
+        .menu-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; font-size: 14px; position: relative; }
+        .badge { position: absolute; top: -5px; right: -5px; background: var(--uzum-main); color: white; padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: bold; }
+
+        /* --- 3. CATEGORIES & HERO --- */
+        .cats-bar { background: white; border-top: 1px solid #f0f0f0; padding: 12px 0; overflow-x: auto; }
+        .cats-list { display: flex; gap: 25px; list-style: none; white-space: nowrap; }
+        .cats-list li { font-size: 14px; color: var(--text-gray); cursor: pointer; font-weight: 500; transition: 0.2s; }
+        .cats-list li:hover { color: var(--text-dark); }
+
+        .hero-banner { margin: 30px auto; border-radius: 20px; background: linear-gradient(90deg, #7000ff 0%, #a450ff 100%); height: 350px; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; position: relative; overflow: hidden; }
+        .hero-info h1 { font-size: 52px; font-weight: 800; margin-bottom: 15px; line-height: 1.1; }
+        .hero-img { width: 450px; transform: rotate(-10deg); filter: drop-shadow(0 20px 50px rgba(0,0,0,0.3)); }
+
+        
+        .section-header { margin: 40px 0 25px; display: flex; align-items: center; justify-content: space-between; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 25px; }
+
+        .card { background: white; border-radius: 18px; padding: 12px; transition: var(--transition); border: 1px solid transparent; position: relative; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-color: #eee; }
+        
+        .img-box { width: 100%; height: 280px; border-radius: 14px; background: #f8f8f8; overflow: hidden; margin-bottom: 12px; }
+        .img-box img { width: 100%; height: 100%; object-fit: contain; transition: 0.5s; }
+        .card:hover .img-box img { transform: scale(1.1); }
+
+        .fav { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.9); padding: 8px; border-radius: 50%; cursor: pointer; z-index: 10; }
+
+        .info h3 { font-size: 15px; font-weight: 400; height: 42px; overflow: hidden; margin-bottom: 10px; line-height: 1.4; }
+        .rating { font-size: 12px; color: #ffa800; margin-bottom: 15px; }
+
+        .price-wrap { display: flex; justify-content: space-between; align-items: flex-end; }
+        .price-current { font-size: 20px; font-weight: 800; }
+        .price-old { font-size: 13px; text-decoration: line-through; color: var(--text-gray); }
+
+        .add-btn { background: var(--uzum-main); color: white; width: 45px; height: 45px; border-radius: 50%; border: none; cursor: pointer; font-size: 24px; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
+        .add-btn:hover { background: var(--uzum-dark); transform: rotate(90deg); }
+
+        
+        .toast { position: fixed; bottom: 30px; right: 30px; background: #333; color: white; padding: 15px 30px; border-radius: 10px; transform: translateY(200%); transition: 0.5s; z-index: 9999; }
+        .toast.show { transform: translateY(0); }
+
+        
+        footer { background: white; margin-top: 80px; padding: 80px 0; border-top: 1px solid #eee; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+        .footer-col h4 { margin-bottom: 25px; font-size: 18px; }
+        .footer-col p { color: var(--text-gray); margin-bottom: 12px; cursor: pointer; font-size: 14px; }
+        .footer-col p:hover { color: var(--uzum-main); }
+
+        
+        @media (max-width: 900px) {
+            .hero-img { display: none; }
+            .hero-banner { height: 200px; padding: 30px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container flex-between">
+            <div>Shahar: <b>Toshkent</b> | Topshirish punktlari</div>
+            <div>Buyurtmangizni 1 kunda yetkazib beramiz!</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav-main">
+            <a href="#" class="logo">NURULLO.UZ</a>
+            <button class="catalog-btn">Katalog</button>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Mahsulotlarni izlash...">
+            </div>
+            <div class="user-menu">
+                <div class="menu-item">👤 <span>Kirish</span></div>
+                <div class="menu-item">❤️ <span>Saralangan</span></div>
+                <div class="menu-item">
+                    🛒 <span>Savat</span>
+                    <span class="badge" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="cats-bar">
+        <div class="container">
+            <ul class="cats-list">
+                <li style="color: black; font-weight: 700;">Elektronika</li>
+                <li>Maishiy texnika</li>
+                <li>Kiyim</li>
+                <li>Poyabzallar</li>
+                <li>Aksessuarlar</li>
+                <li>Go'zallik</li>
+                <li>Salomatlik</li>
+                <li>Uy buyumlari</li>
+                <li>Bolalar tovarlari</li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-banner">
+            <div class="hero-info">
+                <h1>Mega Chegirmalar <br> Bayramiga Marhamat!</h1>
+                <p>Hamma narsa - 40% gacha arzonlashdi</p>
+                <br>
+                <button class="catalog-btn" style="background: white; color: black; padding: 15px 40px;">Hozir xarid qilish</button>
+            </div>
+            <img src="omon.jfif" class="hero-img">
+        </div>
+
+        <div class="section-header">
+            <h2>Hafta mahsulotlari 🔥</h2>
+            <p style="color: var(--uzum-main); font-weight: 600; cursor: pointer;">Hammasini ko'rish ></p>
+        </div>
+
+        <div class="grid" id="productGrid">
+            <!-- JS MAHSULOTLARNI SHU YERGA GENERATSIYA QILADI -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Biz haqimizda</h4>
+                <p>Topshirish punktlari</p>
+                <p>Vakansiyalar</p>
+            </div>
+            <div class="footer-col">
+                <h4>Foydalanuvchilarga</h4>
+                <p>Biz bilan bog'lanish</p>
+                <p>Savol-javoblar</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tadbirkorlarga</h4>
+                <p>Olx.uzda soting</p>
+                <p>Sotuvchi kabineti</p>
+            </div>
+            <div class="footer-col">
+                <h4>Ilovamizni yuklab oling</h4>
+                <div style="display: flex; gap: 10px;">
+                    <div style="background: #eee; width: 120px; height: 40px; border-radius: 5px;"></div>
+                    <div style="background: #eee; width: 120px; height: 40px; border-radius: 5px;"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="cartToast">Mahsulot savatga qo'shildi! ✅</div>
+
+    <script>
+        // --- 1. MAHSULOTLAR BAZASI ---
+        const products = [
+            { id: 1, name: "iPhone 15 Pro Max 256GB Natural Titanium", price: 16450000, oldPrice: 18000000, img: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT_sEuF3yq8ckoIQTG5aUXnmYSw0Zea6loQWWCLvYXixtAB1DqUWPZR177CmF6skjjBJzhXrrHb1-JghHryAE-OSY4mGsrDXQUx-aedR9xeG5WgftV0Jc4QwFBcYEh_0gPVqEk-eg&usqp=CAc", rate: 5.0 },
+            { id: 2, name: "AirPods Pro 2nd Gen (USB-C) MagSafe", price: 2890000, oldPrice: 3500000, img: "data:image/webp;base64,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", rate: 4.9 },
+            { id: 3, name: "Apple Watch Series 9 41mm Midnight", price: 4200000, oldPrice: 5200000, img: "data:image/avif;base64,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", rate: 4.8 },
+            { id: 4, name: "Samsung Galaxy S24 Ultra 512GB Gray", price: 14500000, oldPrice: 16000000, img: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTW9XR7vJjvST2cz73P7Bl7I5MQoqyaG1K_HOHKJLrql6mj5TxU4QA8Q4spLWH-pi8jlo0o-bh0rGX-SVlLHLNg65ZPzBW3CCdyWZI_DCDe8KTYqI6cCaoN3DMvINgkWFpaa-0r&usqp=CAc", rate: 5.0 },
+            { id: 5, name: "MacBook Air M3 13.6 8/256GB Silver", price: 14200000, oldPrice: 15500000, img: "data:image/avif;base64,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", rate: 4.9 },
+            { id: 6, name: "Sony PlayStation 5 Slim 1TB White", price: 7200000, oldPrice: 8500000, img: "data:image/avif;base64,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", rate: 4.7 }
+        ];
+
+        // --- 2. RENDER (MAHSULOTLARNI CHIQARISH) ---
+        const grid = document.getElementById('productGrid');
+        let cartCount = 0;
+
+        function renderProducts(data) {
+            grid.innerHTML = '';
+            data.forEach(item => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <div class="fav">🤍</div>
+                        <div class="img-box">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div class="info">
+                            <h3>${item.name}</h3>
+                            <div class="rating">⭐⭐⭐⭐⭐ ${item.rate} (1.2k sharh)</div>
+                            <div class="price-wrap">
+                                <div class="prices">
+                                    <span class="price-old">${item.oldPrice.toLocaleString()} so'm</span><br>
+                                    <span class="price-current">${item.price.toLocaleString()} so'm</span>
+                                </div>
+                                <button class="add-btn" onclick="addToCart()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- 3. SAVAT FUNKSIYASI ---
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cartCount').innerText = cartCount;
+            
+            const toast = document.getElementById('cartToast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // --- 4. SMART QIDIRUV ---
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(val));
+            renderProducts(filtered);
+        });
+
+        // 100 ta mahsulot chiqishi uchun simulyatsiya
+        const megaData = [...products, ...products, ...products, ...products, ...products];
+        renderProducts(megaData);
+
+    </script>
+</body>
+</html>
